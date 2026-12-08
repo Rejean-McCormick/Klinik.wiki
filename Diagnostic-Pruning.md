@@ -42,3 +42,19 @@ The future clinical design must use contextual evidence, validated exclusion rul
 Source: `backend/medikristal/pathology_overlay.py`, `docs/KLINIK.md`.
 
 [Home](Home) · [Cumulative Overlay](Cumulative-Overlay)
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Engineering design; not clinical advice or a validated diagnostic instrument.
+
+### Séparer recherche d'hypothèses et calcul
+
+La recherche d'hypothèses utilise des relations médicales, règles d'entrée ou modèles de retrieval. Elle produit des candidats et raisons. Elle ne produit pas de pourcentages. Le calcul probabiliste nécessite un modèle distinct, applicable à la population et aux entrées du cas. L'absence d'un modèle n'empêche pas de montrer une relation sourcée, mais impose `not_estimable`.
+
+Types de sorties : `probability`, `score`, `qualitative`. Afficher un score avec unité `%` est interdit. Une probabilité déclare l'événement cible (maladie présente maintenant, événement futur, etc.), horizon, modèle, population et calibration. Un ensemble d'hypothèses non exclusives ne somme pas nécessairement à 1. Le modèle doit déclarer `mutually_exclusive` ou `multi_label`; ne pas forcer une normalisation sur une liste incomplète.
+
+### Types de modèle autorisables
+
+Régression/statistique validée, réseau bayésien, modèle de vraisemblance, règle prédictive publiée, modèle ML calibré et autres adaptateurs qualifiés. Un LLM n'est pas accepté comme oracle de probabilités. Il peut proposer extraction ou hypothèses non exécutoires, marquées comme telles. L'entraînement et le réentraînement sont hors runtime clinique ; ils produisent des candidats révisables.
+
+Source du dépôt : `docs/07-inference.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

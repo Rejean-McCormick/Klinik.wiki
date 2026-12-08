@@ -1,5 +1,9 @@
 # Klinik
 
+> **December 7, 2026 snapshot update.** Klinik now includes opt-in private Pathos candidate read and documentary workshop paths in addition to the six-condition fictional overlay. None is clinical authorization.
+
+- [Pathos Private Evidence Workshop](Pathos-Private-Evidence-Workshop)
+
 **Clinical reasoning through cumulative hypothesis pruning.**
 
 Klinik is an engineering prototype for progressively reducing diagnostic uncertainty. It combines an immutable pathology reference, cumulative observations, explicit logical exclusions, probabilistic inference and an orbital visualization powered by the Konstellation layout engine.

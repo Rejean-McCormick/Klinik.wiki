@@ -65,3 +65,17 @@ PYTHONPATH=backend python scripts/demo/benchmark_pathology.py
 Source: `AGENTS.md`, `.github/workflows/ci.yml`, `docs/KLINIK_OPTIMISATION.md`, `docs/LOCALIZATION.md`.
 
 [Home](Home) · [Safety and Governance](Safety-and-Governance)
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Repository qualification profile; not clinical validation.
+
+### Profil de qualification du premier déploiement autonome
+
+**Statut** protocole d’ingénierie proposé. Les objectifs chiffrés sont des hypothèses de départ à confirmer sur le matériel retenu. Les mesures restent à exécuter. Les données, comptes, modèles et établissements des essais sont synthétiques.
+
+### Dossier de preuve à conserver
+
+Identifiant de campagne, date, révision, versions et digests, hôte, configuration filtrée, fixtures, commandes, taille et concurrence, résultat attendu, résultat observé, écarts, verdict et responsable. Les preuves incomplètes portent le statut `NOT_RUN` ou `BLOCKED` pour les scénarios concernés.
+
+Source du dépôt : `docs/PROFIL_QUALIFICATION.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

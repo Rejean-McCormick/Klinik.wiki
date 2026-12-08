@@ -1,5 +1,7 @@
 # Kristal Pathologie
 
+> **December 7, 2026 update:** Klinik now includes opt-in private Pathos candidate read and documentary workshop paths in addition to the six-condition fictional overlay. None is clinical authorization. See [Pathos Private Evidence Workshop](Pathos-Private-Evidence-Workshop). Dated evidence below retains its original scope.
+
 **Kristal Pathologie** (`pathologie`) is intended to be a reusable knowledge Kristal in the public Kristal collection. It is not a Klinik subproject, private patient database or diagnostic application. Klinik is a prospective read-only consumer. The official French name is retained in the English documentation.
 
 ## Responsibility boundary

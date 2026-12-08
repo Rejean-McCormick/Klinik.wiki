@@ -20,3 +20,9 @@
 
 - [Safety and governance](Safety-and-Governance)
 - [Roadmap](Roadmap)
+
+**December 2026 updates**
+
+- [Pathos Private Evidence Workshop](Pathos-Private-Evidence-Workshop)
+
+- [Contract shapes in the snapshot](Snapshot-Contract-Reference)

@@ -1,5 +1,7 @@
 # Safety and governance
 
+> **December 7, 2026 update:** Klinik now includes opt-in private Pathos candidate read and documentary workshop paths in addition to the six-condition fictional overlay. None is clinical authorization. See [Pathos Private Evidence Workshop](Pathos-Private-Evidence-Workshop). Dated evidence below retains its original scope.
+
 Klinik is an engineering prototype, not a clinically validated or authorized medical device. Software correctness, test counts, schema compliance and delivery integrity do not establish clinical performance or regulatory approval.
 
 ## Current safety boundaries

@@ -1,5 +1,25 @@
 # API and data contracts
 
+## Episode 2.0 contract divergence — V11, 2026-12-08
+
+Both repositories declare `$id: urn:medikristal:schema:episode-de-soins:2.0` and `format: medikristal.episode-de-soins/2.0`, but `contracts/episode-de-soins-v2.schema.json` is not identical. Klinik adds optional `reported_symptoms` (maximum 180 items, closed item schema with 11 required fields, intensity integer 1–4 or null), plus typed `timeline[].events[]` with 13 allowed event kinds. MediKristal has a closed top-level object without `reported_symptoms` and does not constrain the `events` property of timeline items. The common DTO schema at `urn:medikristal:contracts:domain:0.2.0` differs only in root title; the two v1 episode schema JSON objects are equal despite different raw bytes.
+
+| Synthetic structural case | MediKristal v2 | Klinik v2 |
+|---|---|---|
+| Minimal common fixture | Accepted | Accepted |
+| Add empty `reported_symptoms` | Refused | Accepted |
+| Add unknown timeline event kind | Accepted | Refused |
+| Add `intake_created` event kind | Accepted | Accepted |
+
+These eight checks were executed with Draft 2020-12 validation and format checking against each actual schema. They are intentionally artificial shape tests: the digest is a placeholder, no application API, identity, patient data, clinical logic or valid casefile digest was tested. The differences are bidirectional; do not treat the shared ID/version as a sufficient compatibility signal. Keep producer identity and exact schema hash in validation and handoff decisions. A new owner-approved version or explicit adapter may be necessary; this wiki update neither changes schemas nor grants clinical authority.
+
+## Snapshot contract reference
+
+[Contract shapes in the snapshot](Snapshot-Contract-Reference). Documented local contract; synthetic qualification only, not clinical authorization. Private Pathos routes may be outside this OpenAPI document.
+
+**Snapshot references:** `contracts/openapi.json`, `contracts/episode-de-soins-v2.schema.json`.
+
+
 ## Local synthetic projection endpoint
 
 ```http
@@ -47,6 +67,50 @@ A condition row includes `id`, `label`, `branch`, `probability`, `status`, `crit
 The existing `/api/v1` reference implementation is driven by `contracts/openapi.json`, with schemas in `contracts/domain.schema.json`. The source describes 80 method/route pairs and 107 schema definitions. It includes authenticated case, observation, evaluation and operational workflows, HMAC bearer authentication, tenant isolation, permissions, revisions, `ETag`/`If-Match` and idempotency.
 
 These inherited capabilities are not proof that the new pathology overlay persists clinical observations. The application exposes its checked-in OpenAPI contract at `/openapi.json` and developer documentation at `/developer/docs`; the synthetic demo route is excluded from that schema.
+
+## Episode API v2 — source-defined surface
+
+This is the synthetic engineering lane, distinct from the checked-in legacy API contract. `episodes.py` uses per-operation `episode:*` permissions, tenant/case access and explicit input models; mutation headers include `Idempotency-Key` and `If-Match` where declared. The local fictional demo access is confined to its configured local mode; it is not production authentication or authorization for patient information.
+
+| Method | Route | Handler |
+| --- | --- | --- |
+| `GET` | `/api/v2/openapi.json` | `episode_schema` |
+| `GET` | `/api/v2/catalog` | `catalog` |
+| `GET` | `/api/v2/episodes` | `episodes` |
+| `POST` | `/api/v2/episodes` | `start` |
+| `GET` | `/api/v2/episodes/{episode_id}` | `episode` |
+| `GET` | `/api/v2/episodes/{episode_id}/projection` | `episode_projection` |
+| `POST` | `/api/v2/episodes/{episode_id}/observations` | `collect` |
+| `POST` | `/api/v2/episodes/{episode_id}/grants` | `grant` |
+| `POST` | `/api/v2/episodes/{episode_id}/orders` | `order` |
+| `POST` | `/api/v2/episodes/{episode_id}/orders/{order_id}/task-completed` | `complete_task` |
+| `POST` | `/api/v2/episodes/{episode_id}/orders/{order_id}/result` | `lab_result` |
+| `POST` | `/api/v2/episodes/{episode_id}/orders/{order_id}/cancel` | `cancel_order` |
+| `POST` | `/api/v2/episodes/{episode_id}/decision` | `decide` |
+| `POST` | `/api/v2/episodes/{episode_id}/verified-outcome` | `verify_outcome` |
+| `POST` | `/api/v2/episodes/{episode_id}/statistics-consent` | `consent` |
+| `GET` | `/api/v2/resources` | `resources` |
+| `PUT` | `/api/v2/resources/{code}` | `edit_resource` |
+| `GET` | `/api/v2/statistics` | `statistics` |
+| `GET` | `/api/v2/hospital-ops` | `hospital_ops` |
+| `GET` | `/api/v2/references` | `search_references` |
+
+The operation order is observation → order → task receipt → distinct result → decision. Cancellation, corrected result versions, consent and verified outcome have separate operations. The `task-completed` route is not a result, and the `decision` route is not a verified outcome. The route inventory is a static observation of the code, not proof that every call or deployment was exercised.
+
+## Private Pathos documentary workshop
+
+The opt-in workshop is a different read surface from the fictional pathology-pruning route. It exposes source-grounded candidate documentary projections, not clinical inference. The code uses a reviewer dependency for private API operations and rejects unsupported fictional observations; no patient/episode state belongs in these requests.
+
+| Method | Route | Handler |
+| --- | --- | --- |
+| `GET` | `/pathos-workshop` | `page` |
+| `GET` | `/pathos-workshop.js` | `script` |
+| `POST` | `/api/v2/pathos-workshop/project` | `projection` |
+| `POST` | `/api/v2/pathos-workshop/search` | `search_features` |
+| `POST` | `/api/v2/pathos-workshop/explore` | `explore` |
+| `GET` | `/pathos-visual/{asset}` | `visual_asset` |
+
+The projection requires exactly the fixed fictional observation keys. An unavailable pinned candidate source produces 503; an invalid observation snapshot produces 422. Use the private configuration and review instructions in [Pathos workshop](Pathos-Private-Evidence-Workshop), not the legacy clinical OpenAPI document, for this lane.
 
 ## Configuration
 

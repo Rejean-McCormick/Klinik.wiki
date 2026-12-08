@@ -1,5 +1,7 @@
 # Konstellation workspace
 
+> **December 7, 2026 update:** Klinik now includes opt-in private Pathos candidate read and documentary workshop paths in addition to the six-condition fictional overlay. None is clinical authorization. See [Pathos Private Evidence Workshop](Pathos-Private-Evidence-Workshop). Dated evidence below retains its original scope.
+
 The primary local demonstration at `/pathology-demo` places observations and explanations around a stable orbital projection. The intention is to make progressive pruning visible without losing the context of withdrawn possibilities.
 
 ## Interaction
