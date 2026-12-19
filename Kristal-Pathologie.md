@@ -1,37 +1,35 @@
-# Kristal Pathologie
+# Pathos (formerly Kristal Pathologie)
 
-> **December 7, 2026 update:** Klinik now includes opt-in private Pathos candidate read and documentary workshop paths in addition to the six-condition fictional overlay. None is clinical authorization. See [Pathos Private Evidence Workshop](Pathos-Private-Evidence-Workshop). Dated evidence below retains its original scope.
+**Name and ownership:** Pathos is the external medical knowledge reference intended for the public Kristal collection. Its historical name is Kristal Pathologie (`pathologie`). It is not a Klinik subproject, a private patient database or a clinical decision engine. The available Pathos Staging 01 and Medical 02 candidate releases are private, owner-controlled and read-only. The public Pathos release is not enabled.
 
-**Kristal Pathologie** (`pathologie`) is intended to be a reusable knowledge Kristal in the public Kristal collection. It is not a Klinik subproject, private patient database or diagnostic application. Klinik is a prospective read-only consumer. The official French name is retained in the English documentation.
+## Boundaries
 
-## Responsibility boundary
-
-| Public reference | Private application |
+| Reference side | Klinik side |
 | --- | --- |
-| General knowledge about conditions | Observations and corrections for an individual case |
-| Stable semantic identifiers and relations | Context-specific inference and projections |
-| Release version and provenance | Reference version associated with an evaluation |
-| Evidence and licensing metadata | Access controls and private audit requirements |
+| Source facts, relations, evidence and provenance | Observations, corrections, projection and decision review |
+| Source keys and candidate semantic identities | Explicit reference release pins and interpretation |
+| Owner-controlled immutable release | Tenant/case authorization and private work |
+| Rights, approved mappings and publication decisions | No direct writes to reference files or canon |
 
-The right-hand column describes the intended integrated architecture. The current pathology workspace keeps only fictional, transient observations; the durable connection is not implemented.
+Two independent read ports are documented: the medical SQLite candidate evidence adapter and the pinned Kristal Integration Pack v11 derived view. They are different representations; the Medical 02 evidence store is not the Pack read-view. Neither admits candidate identities or writes to the reference. The workshop host supplies explicit access controls.
 
-## Native integration requirements (planned)
+Staging 01 is reported to contain 44,749 candidate entities and 88,728 candidate assertions; Medical 02 has 403,315 indexed source annotations. These are counts for the cited private candidate releases, not unique diseases, independently verified clinical facts or a full medical universe.
 
-- Confirm the actual published Kristal format and supported release contract.
-- Verify version, digest, stable identifiers, provenance and redistribution rights.
-- Map disease and phenotype identifiers, including relevant ICD, HPO and Orphadata mappings.
-- Define the scope, coverage and semantics of exclusion and statistical evidence.
-- Reject incompatible releases rather than silently treating missing knowledge as negative evidence.
-- Bind evaluations to a specific reference release and document revisions.
+## Preserve identity and meaning
 
-These are design requirements, not claims about an existing public repository or its contents. A disease taxonomy alone does not provide validated likelihood ratios or diagnostic exclusion rules.
+- Framework logical identity is `(namespace_id, id)`. Only accepted `exactMatch` external mappings authorize alignment in the applicable profile. Do not merge matching numbers, QID proposals, lexical variants, `candidate` or `closeMatch`.
+- Source group polarity, frequency, modifiers and citations remain visible. Missing evidence, explicit negative annotations and reported zero do not constitute clinical exclusions.
+- Language is representation, not identity. Preserve source text, locale, preferred/variant/fallback/missing status, provenance and rights. The private rehearsal English labels do not form an approved multilingual terminology.
+- Distinguish the five source-specific [medical corpus bridges](Medical-Corpus-Bridges) in Studio from Pathos private reference releases and from the synthetic native fixture. Do not merge overlapping records into independent proofs or create another canon.
 
-## Current adapter
+## Current paths and remaining integration
 
-`pathology_reference.py` supports only the bundled synthetic format. It rejects references whose `scope` is not `synthetic`. The local example has six fictional conditions; it is not a substitute for Kristal Pathologie. The native adapter, evidence mapping and publication qualification remain unimplemented.
+- The six-condition pathology overlay uses only the bundled synthetic package. It rejects non-synthetic scope; it does not directly load Pathos real medical annotations into its probability model.
+- The separate [Pathos private evidence workshop](Pathos-Private-Evidence-Workshop) reads the candidate evidence via explicit opt-in. It performs reversible documentary selection, not clinical reasoning.
+- Studio supports a separate native synthetic workspace and source-specific bridge status; those do not activate Pathos or authorize a clinical reference release.
 
-The optional legacy public SQLite index is a distinct reference integration and does not make the new pruning engine clinically operational.
+The future public-reference consumer must be based on owner-approved release/version and digest, mapping authority, license/redistribution permission, validated evidence, clinical coverage and approved host authorization. Native admitted reference integration, real clinical likelihoods and exclusions, and durable case binding remain subject to their own qualification. Do not treat missing knowledge as negative evidence.
 
-Source: `docs/KLINIK.md`, `docs/KLINIK_OPTIMISATION.md`.
+Pinned source: [Pathos integration](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/PATHOS_INTEGRATION.md) · [original Klinik architecture](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/KLINIK.md)
 
-[Home](Home) · [Roadmap](Roadmap)
+[Home](Home) · [Architecture](Architecture) · [Pathos private evidence workshop](Pathos-Private-Evidence-Workshop)

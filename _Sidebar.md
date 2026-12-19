@@ -1,6 +1,7 @@
-**Klinik Wiki**
+**Klinik Wiki — engineering candidate 2.9.1rc1**
 
 - [Home](Home)
+- [Release and qualification](Release-and-Qualification)
 
 **Using Klinik**
 
@@ -9,20 +10,22 @@
 - [Cumulative overlay](Cumulative-Overlay)
 - [Konstellation workspace](Konstellation-Workspace)
 
+**Knowledge and semantic operations**
+
+- [Pathos reference (formerly Kristal Pathologie)](Kristal-Pathologie)
+- [Pathos private evidence workshop](Pathos-Private-Evidence-Workshop)
+- [Studio and semantic reference data](Studio-and-Reference-Data)
+- [Medical corpus bridges](Medical-Corpus-Bridges)
+
 **Architecture and development**
 
 - [Architecture](Architecture)
-- [Kristal Pathologie](Kristal-Pathologie)
 - [API and data contracts](API-and-Data-Contracts)
+- [Historical contract extract](Snapshot-Contract-Reference)
 - [Development and testing](Development-and-Testing)
 
-**Project status**
+**Governance and project status**
 
+- [Consolidation and ownership](Consolidation-and-Ownership)
 - [Safety and governance](Safety-and-Governance)
 - [Roadmap](Roadmap)
-
-**December 2026 updates**
-
-- [Pathos Private Evidence Workshop](Pathos-Private-Evidence-Workshop)
-
-- [Contract shapes in the snapshot](Snapshot-Contract-Reference)

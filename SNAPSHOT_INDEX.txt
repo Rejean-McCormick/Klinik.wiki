@@ -1,0 +1,30 @@
+Klinik Wiki — revised documentation archive
+Wiki base: znapshot_Klinik.wiki_12191338.zip
+Application reference: Rejean-McCormick/Klinik @ 9af4b7cb22976651043b9ddfc995663341147e2a
+Application candidate: 2.9.1rc1
+Documentation review: 2026-12-19
+Files included: 21
+
+API-and-Data-Contracts.md
+Architecture.md
+Consolidation-and-Ownership.md
+Cumulative-Overlay.md
+Development-and-Testing.md
+Diagnostic-Pruning.md
+Getting-Started.md
+GitSink.bat
+Home.md
+Konstellation-Workspace.md
+Kristal-Pathologie.md
+Medical-Corpus-Bridges.md
+Pathos-Private-Evidence-Workshop.md
+Release-and-Qualification.md
+Roadmap.md
+Safety-and-Governance.md
+Snapshot-Contract-Reference.md
+Studio-and-Reference-Data.md
+ZmartZnap.pyw
+_Footer.md
+_Sidebar.md
+
+Index file: SNAPSHOT_INDEX.txt

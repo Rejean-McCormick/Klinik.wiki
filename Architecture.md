@@ -1,75 +1,70 @@
 # Architecture
 
-## Two reasoning paths, two evidence levels
+**Current source: Klinik 2.9.1rc1, December 2026.** Klinik is the single active application after source consolidation; the historical `medikristal` technical namespace is retained. The application is modular, not a distributed clinical diagnostic platform. See [Consolidation and ownership](Consolidation-and-Ownership) and [Release and qualification](Release-and-Qualification).
 
-The local fictional overlay and the opt-in Pathos documentary workshop are separate consumers. The Pathos adapter keeps source profiles distinct: only accepted `exactMatch` mappings authorize external identity alignment, not equal numeric IDs or a QID proposal. Candidate source assertions and private patient observations must never be mixed into a public graph.
+## Design purpose
 
-| Boundary | Current engineering rule |
-|---|---|
-| Reference release | Immutable owner-controlled directory; hash pins and read-only database access |
-| MedicalKnowledgePort | Structured source keys and explicit present/absent/unknown states, not identifiers or free-text patient notes |
-| Candidate evaluation | Retains candidates, zero exclusions, null posteriors; missing evidence remains unknown |
-| PackReadAdapter | Separate pinned read-view; derived rehearsal only, no admission |
-| Host | Explicit opt-in, authentication and tenant separation; no upload or persistence by the adapter |
+Klinik combines semantic knowledge management, cumulative hypothesis exploration, structured episodic work and transparent evidence presentation. Its offline engineering core does not depend on an LLM, Internet connection or external provider. A model must not read prices or appointment availability to change disease probability; operational planning uses those values separately. Unknown, contradictory, insufficient and unassessed states are first-class outcomes.
 
-A documentary focus is not a diagnosis. Clinical inference, calibrated probabilities, formal exclusion and clinical authorization remain separately qualified work. See [Pathos Private Evidence Workshop](Pathos-Private-Evidence-Workshop) and [Konstellation Workspace](Konstellation-Workspace). The target modular architecture below is not proof that all its modules or external adapters are deployed.
+The intended clinical pathway is to collect structured observations with minimal identity exposure, compare possibilities and informative investigations, route authorized work, incorporate distinct results, and prepare an explainable review. Real disease models, protocols, external effects, clinical authority and deployment remain separate qualification work.
 
-### Snapshot code landmarks (static review)
-
-- `backend/medikristal/pathos_adapter.py` — `PathosUnavailable`, `sha256`, `verify`, `readonly`
-- `backend/medikristal/pathos_workshop.py` — `WorkshopRequest`, `ExploreRequest`, `SearchRequest`, `project_evidence`
-- `backend/medikristal/pathos_workshop_host.py` — `headers`, `domain_error`, `invalid_request`, `home`
-- `backend/medikristal/pathology_overlay.py` — `Rule`, `Condition`, `Reference`, `compile_reference`
-- `tests/test_pathos_adapter_overlay.py` — `ContractTests`, `MedicalTests`, `PackTests`
-- `tests/test_pathos_workshop.py` — `real_port`, `enabled`, `test_disabled`, `test_access_controls`
-
-Owner documentation: `docs/02-architecture.md`, `docs/PATHOS_INTEGRATION.md`. Test files are present in the snapshot; their execution was not repeated for this wiki review.
-
-> **December 7, 2026 update:** Klinik now includes opt-in private Pathos candidate read and documentary workshop paths in addition to the six-condition fictional overlay. None is clinical authorization. See [Pathos Private Evidence Workshop](Pathos-Private-Evidence-Workshop). Dated evidence below retains its original scope.
-
-Klinik separates reference knowledge, patient-specific state, inference and visualization. The current implementation is a modular application, not a distributed diagnostic platform.
+## Data and reasoning lanes
 
 ```mermaid
 flowchart TD
-    R[Pathos public release - planned] -. Separate opt-in candidate read .-> A[Reference boundary]
-    S[Bundled synthetic JSON] --> A
-    A --> C[Immutable compiled reference]
-    O[Local observation snapshot] --> P[Pure pruning core]
-    C --> P
-    P --> V[Projection and explanations]
-    T[Display threshold] --> P
-    V --> K[Konstellation layout and workspace]
-    O -. Persistent clinical integration planned .-> D[Private domain records]
+    F[Six-condition fictional reference] --> P[Pure cumulative projection]
+    O[Fictional observation snapshot] --> P
+    P --> K[Konstellation: synthetic view]
+    A[Private pinned Pathos candidate evidence] --> D[Read-only documentary adapter]
+    D --> W[Documentary workshop]
+    W --> V[Konstellation: evidence navigation]
+    I[Read-only medical source index and projection] --> S[Studio: reference and attribution]
+    B[Five native candidate bridge receipts] --> S
+    N[Pinned synthetic native workspace and receipt] --> S
+    S --> R[Local technical review and synthetic release lifecycle]
+    E[Fictional episode and intake] --> Q[Authorized simulated operations]
+    Q --> T[Task receipt, distinct result, decision and verified outcome]
 ```
 
-Dashed links represent target integration, not delivered behavior.
+The arrows depict retained source-defined engineering paths, not a live diagnostic pipeline. **No** arrow from private Pathos evidence, the source index or a native candidate graph to clinical inference is enabled by their availability. The synthetic overlay does not persist patient data. The legacy episode store is distinct from the isolated overlay. The Studio uses the existing v1 business release operations; it does not create a competing canon.
 
-## Module map
+## Boundaries and owners
 
-| File or directory | Responsibility |
+| Component | Source-defined responsibility |
 | --- | --- |
-| `backend/medikristal/pathology_overlay.py` | Reference validation, immutable compiled model, pure projection |
-| `backend/medikristal/pathology_reference.py` | Bounded synthetic JSON loading, digest and compilation cache |
-| `backend/medikristal/app.py` | FastAPI setup and local demonstration boundary |
-| `backend/medikristal/episode_constellation.py` | Separate reachable-outcomes projection of legacy workflows |
-| `frontend/pathology-demo.*` | Cumulative demonstration workspace |
-| `frontend/konstellation-layout.mjs` | Reused orbital layout module |
-| `examples/pathology-synthetic.json` | Fictional source fixture |
-| `backend/medikristal/_assets/` | Packaged runtime copies of frontend and contracts |
-| `contracts/` | Legacy API/schema definitions |
-| `backend/alembic/`, `deploy/` | Legacy database migrations and Compose services |
-| `tests/`, `tools/` | Application tests and delivery validation |
+| Klinik / episode | Private observations, versioned operational records, authorization, idempotent commands and receipts; simulations only in local demo. |
+| Synthetic core | Immutable reference, explicit observation states and pure recalculation. Exclusion rules, priors and likelihood ratios are fictional. |
+| Pathos `MedicalKnowledgePort` | Structured reference keys, explicit states, immutable owner-controlled candidate releases; read-only, no uploaded or persisted patient data. |
+| `PackReadAdapter` | Separate pinned v11 derived rehearsal read; no registration, admission, publication or identity merge. |
+| Corpus bridge / Studio | Read-only source and attribution views; local technical review and synthetic content only. Native reader checks pinned receipt and exact fixture. |
+| Konstellation | Visual projection and source traces; no clinical authority. |
+| Local or authenticated host | Enforce access, tenant boundary and mode. External effects require explicit authorization; unavailable adapters must fail clearly. |
 
-## Design decisions
+Only accepted `exactMatch` mappings establish approved external identity alignment where applicable. Equal numbers, lexical matches, candidate QID alignments or overlapping source annotations do not. Private observations must never enter a public knowledge graph or a corpus cache. Pathos's source profiles remain distinct; Studio's candidate bridge data is a separate reference lane.
 
-- Keep the core pure: projection performs no external I/O and does not mutate its reference.
-- Validate the whole reference, including rules not currently active.
-- Read exact reference bytes for each load, with an 8 MiB synthetic-package limit; cache up to four compiled contents. The cache does not store observations or projection results.
-- Aggregate branches in a single pass rather than repeatedly scanning all conditions.
-- Preserve old package names, URNs, `MEDIKRISTAL_*` settings and routes to avoid an unplanned contract or data migration.
-- Keep the local demonstration isolated from clinical persistence. The existing case and episode subsystem is not the new pathology overlay store.
-- Avoid adding microservices, Redis, message queues or sharding without a measured requirement.
+## Source landmarks
 
-Source: `docs/KLINIK.md`, `docs/KLINIK_OPTIMISATION.md`, the core and adapter modules.
+| Location | Role |
+| --- | --- |
+| `backend/medikristal/pathology_overlay.py`, `pathology_reference.py` | Synthetic core compilation and projection. |
+| `backend/medikristal/pathos_adapter.py`, `pathos_workshop.py`, `pathos_workshop_host.py` | Pinned Pathos read port, bounded exploration and gated host. |
+| `backend/medikristal/pathos_catalog.py`, `pathos_families.py` | Documentary lookup and classification navigation. |
+| `backend/medikristal/episodes.py`, `episode_rules.py`, `episode_constellation.py` | Separate episode workflow and visual reachable-outcome projection. |
+| `backend/medikristal/studio.py`, `reference_projection.py`, `reference_review.py` | Studio router, direct reference projection, technical review and handoff. |
+| `backend/medikristal/kristal_reader.py`, `corpus_bridges.py`, `native_candidate.py` | Pinned native read, bridge receipts and candidate artifact support. |
+| `frontend/pathology-demo.*`, `frontend/studio.*`, `frontend/konstellation-layout.mjs` | Local views and orbital renderer. |
+| `scripts/demo/run_local.py` | Isolated loopback host; explicit optional read-only inputs. |
+| `contracts/`, `tests/`, `tools/` | Stable business contracts, synthetic tests and qualification tooling. |
 
-[Home](Home) · [API and Data Contracts](API-and-Data-Contracts)
+## Principles
+
+- Pure core: no external I/O during hypothesis projection and no mutation of reference data.
+- Validate the complete synthetic reference before use, including inactive rules. The compiled cache is bounded (up to four contents; the historical synthetic package limit is 8 MiB); do not confuse it with a patient cache.
+- Distinguish order request, acknowledged/authorized work, task completion, result, decision and verified outcome. Uncertain partner effects require reconciliation.
+- Preserve exact provenance, source versions, access controls and explicit unavailable states. Avoid new services or graph infrastructure without a measured requirement and architecture decision.
+- Preserve legacy package names, URNs and contract identifiers; no unplanned schema or patient database migration.
+- Use a synthetic local environment. A real medical reference is documentary evidence, not a clinical inference engine.
+
+Sources: [original Klinik architecture](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/KLINIK.md) · [Pathos integration](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/PATHOS_INTEGRATION.md) · [consolidation decision](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/CONSOLIDATION.md)
+
+[Home](Home) · [Studio and semantic reference data](Studio-and-Reference-Data) · [API and data contracts](API-and-Data-Contracts)

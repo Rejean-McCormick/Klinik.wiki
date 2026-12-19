@@ -1,10 +1,10 @@
 # Contract shapes in the snapshot
 
-**Snapshot / référence : 2026-12-07.** Documented local contract; synthetic qualification only, not clinical authorization. Private Pathos routes may be outside this OpenAPI document.
+**Historical contract extract: 7 December 2026.** This page preserves the original hashes and shape inventory at that snapshot. The consolidated 2.9.1rc1 candidate retains legacy business API 0.2.0, without asserting that an old descriptor validates all current source paths. Studio and private Pathos remain separate engineering API surfaces: see [API and data contracts](API-and-Data-Contracts) and [Studio and semantic reference data](Studio-and-Reference-Data). Documented local contract, not clinical authorization.
 
 Static extract of checked-in descriptors, not a validator. Nested constraints, references, composed schemas and native behavior must be checked in the original files.
 
-[Related reference](API-and-Data-Contracts) · [Home](Home)
+[Related reference](API-and-Data-Contracts) · [Release and qualification](Release-and-Qualification) · [Home](Home)
 
 ## `contracts/openapi.json`
 

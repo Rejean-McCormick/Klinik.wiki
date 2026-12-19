@@ -1,8 +1,22 @@
 # API and data contracts
 
-## Episode 2.0 contract divergence — V11, 2026-12-08
+> **Current scope, 2.9.1rc1.** The application package version is 2.9.1rc1; the legacy business API stays at 0.2.0, with the existing contracts and migrations retained. Studio is a separate v2 engineering router (its descriptor version is 2.9.0); synthetic episode and gated Pathos transports also remain separate. No new runtime API test or partner integration is implied by this source review.
 
-Both repositories declare `$id: urn:medikristal:schema:episode-de-soins:2.0` and `format: medikristal.episode-de-soins/2.0`, but `contracts/episode-de-soins-v2.schema.json` is not identical. Klinik adds optional `reported_symptoms` (maximum 180 items, closed item schema with 11 required fields, intensity integer 1–4 or null), plus typed `timeline[].events[]` with 13 allowed event kinds. MediKristal has a closed top-level object without `reported_symptoms` and does not constrain the `events` property of timeline items. The common DTO schema at `urn:medikristal:contracts:domain:0.2.0` differs only in root title; the two v1 episode schema JSON objects are equal despite different raw bytes.
+## Contract responsibilities
+
+| Lane | Authority and limit |
+| --- | --- |
+| Legacy business v1 | Checked-in `contracts/openapi.json` (80 operations, 107 schema definitions in the documented original scope). Authenticated engineering case, knowledge and operational contracts. Same legacy namespace, no automatic data migration. |
+| Episode v2 | Separate source-defined workflow with explicit observations, grants, orders, receipts, distinct results, decisions and verified outcomes. Local fictional usage only. |
+| Fictional pathology demo | Explicit isolated development/test mode. Synthetic reference and no patient persistence. |
+| Private Pathos workshop | Opt-in, review permission, immutable candidate releases, documentary evidence only. |
+| Studio v2 | Current source router `/api/v2/studio` with own generated descriptor, reference read, candidate review, synthetic release lifecycle, native views and bridge status. See [Studio and semantic reference data](Studio-and-Reference-Data). |
+
+The current consolidation does not authorize clinical or partner use. A shared version label is not sufficient proof of compatibility or authorization. Retain producer identity, exact descriptor digest and validation evidence at handoff.
+
+## Historical episode 2.0 contract divergence — V11, 2026-12-08 (pre-consolidation)
+
+Both historical repositories declared `$id: urn:medikristal:schema:episode-de-soins:2.0` and `format: medikristal.episode-de-soins/2.0`, but `contracts/episode-de-soins-v2.schema.json` is not identical. Klinik adds optional `reported_symptoms` (maximum 180 items, closed item schema with 11 required fields, intensity integer 1–4 or null), plus typed `timeline[].events[]` with 13 allowed event kinds. MediKristal has a closed top-level object without `reported_symptoms` and does not constrain the `events` property of timeline items. The common DTO schema at `urn:medikristal:contracts:domain:0.2.0` differs only in root title; the two v1 episode schema JSON objects are equal despite different raw bytes.
 
 | Synthetic structural case | MediKristal v2 | Klinik v2 |
 |---|---|---|
@@ -95,7 +109,7 @@ This is the synthetic engineering lane, distinct from the checked-in legacy API 
 | `GET` | `/api/v2/hospital-ops` | `hospital_ops` |
 | `GET` | `/api/v2/references` | `search_references` |
 
-The operation order is observation → order → task receipt → distinct result → decision. Cancellation, corrected result versions, consent and verified outcome have separate operations. The `task-completed` route is not a result, and the `decision` route is not a verified outcome. The route inventory is a static observation of the code, not proof that every call or deployment was exercised.
+The operation order is observation → order → task receipt → distinct result → decision. Cancellation, corrected result versions, consent and verified outcome have separate operations. The `task-completed` route is not a result, and the `decision` route is not a verified outcome. The route inventory is a static observation of the code, not proof that every call or deployment was exercised. The synthetic episode protocol is distinct from the Studio v1 local-release pointer.
 
 ## Private Pathos documentary workshop
 
@@ -110,7 +124,20 @@ The opt-in workshop is a different read surface from the fictional pathology-pru
 | `POST` | `/api/v2/pathos-workshop/explore` | `explore` |
 | `GET` | `/pathos-visual/{asset}` | `visual_asset` |
 
-The projection requires exactly the fixed fictional observation keys. An unavailable pinned candidate source produces 503; an invalid observation snapshot produces 422. Use the private configuration and review instructions in [Pathos workshop](Pathos-Private-Evidence-Workshop), not the legacy clinical OpenAPI document, for this lane.
+The retained `project` transport requires the fixed fictional observation keys. The newer protected `search` and `explore` paths support bounded search, up to 24 catalogued finding states, classification family and pagination. An unavailable pinned candidate source produces 503; an invalid observation snapshot produces 422. See [Pathos private evidence workshop](Pathos-Private-Evidence-Workshop) for limits and semantics. Use the private configuration and review instructions in [Pathos workshop](Pathos-Private-Evidence-Workshop), not the legacy clinical OpenAPI document, for this lane.
+
+## Consolidated Studio surface
+
+The source declares these representative routes below `/api/v2/studio` (use the actual per-route descriptor for input validation and access policy):
+
+- GET `/openapi.json`, `/overview`, `/knowledge`, `/exchange`, `/operations`.
+- GET `/reference`, `/projection/status`, `/projection/identity`, `/projection/neighbors`.
+- GET/POST `/reference-candidates`, GET `/reference-candidates/{id}`, POST `/reference-candidates/{id}/reviews`, GET `/reference-candidates/{id}/handoff`.
+- GET `/native-read`, `/native-candidate`.
+- GET `/release-lifecycle`, POST `/release-lifecycle/build`, POST `/release-lifecycle/{selector}/actions`.
+- GET `/corpus-bridges`, `/corpus-bridges/attributions?code=CODE`.
+
+Read-only documentary inspection is not admission or identity approval. Mutations use the established contribution and v1 business release services, authorization and idempotency. The local release lifecycle applies to the synthetic corpus, not native Kristal publication or activation. See the [actual Studio router](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/backend/medikristal/studio.py).
 
 ## Configuration
 
@@ -120,8 +147,12 @@ The projection requires exactly the fixed fictional observation keys. An unavail
 | `MEDIKRISTAL_LOCAL_EPISODE_DEMO` | Enables local fictional workspace only in development/test |
 | `MEDIKRISTAL_DATABASE_URL` | Database connection |
 | `MEDIKRISTAL_AUTH_SECRET` | Authentication secret; at least 32 characters outside development/test |
-| `MEDIKRISTAL_PUBLIC_INDEX` | Optional legacy public-reference index |
+| `MEDIKRISTAL_PUBLIC_INDEX` | Optional local read-only public-reference index |
+| `MEDIKRISTAL_REFERENCE_PROJECTION` | Matching derived source projection (read-only) |
+| `MEDIKRISTAL_CORPUS_BRIDGE_ROOT` | Existing bridge observations and receipts |
+| `MEDIKRISTAL_KRISTAL_WORKSPACE` / `MEDIKRISTAL_KRISTAL_RECEIPT_SHA256` | Explicitly paired synthetic native workspace and pinned receipt |
+| `KLINIK_PATHOS_WORKSHOP`, `PATHOS_MEDICAL_ROOT`, `PATHOS_STAGING_ROOT` | Opt-in workshop gate and both immutable candidate release roots |
 
 Source: `backend/medikristal/app.py`, `config.py`, `contracts/openapi.json`, `IMPLEMENTATION.md`.
 
-[Home](Home) · [Architecture](Architecture)
+[Home](Home) · [Architecture](Architecture) · [Release and qualification](Release-and-Qualification)

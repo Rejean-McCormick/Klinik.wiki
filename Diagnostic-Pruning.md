@@ -1,5 +1,7 @@
 # Diagnostic pruning
 
+> **Scope at 2.9.1rc1:** the original synthetic pruning core has been retained. The private Pathos workshop and Studio reference lanes are separate consumers; neither supplies clinical priors, likelihoods or exclusions to this core. No phase of the consolidation establishes clinical validation.
+
 ## Principle
 
 The intended architecture reduces the space of hypotheses by evaluating a cumulative overlay against a common pathology universe. The current engine implements this concept on a synthetic fixture; no real disease-specific exclusions or probability estimates are supplied.
@@ -37,13 +39,13 @@ The fixture declares dependency groups. When multiple active features belong to 
 
 A 1% display threshold is not 99% test sensitivity, a 99% coverage guarantee, or a clinical rule-out criterion. Probabilities are marginal per condition and need not sum to 100%, because conditions may coexist. Do not renormalize them as a mutually exclusive list.
 
-The future clinical design must use contextual evidence, validated exclusion rules, calibration, comorbidity models and coverage-gap assessment. A ranked preliminary diagnosis and the next best investigation are roadmap items, not validated outputs of this prototype.
+The future clinical design must use contextual evidence, validated exclusion rules, calibration, comorbidity models and coverage-gap assessment. Real calibrated preliminary diagnosis, clinical abstention and the next-best investigation remain qualification targets. The separate synthetic episode workflow can compare fictional investigations, but no real medical protocol or exam selection is thereby authorized.
 
 Source: `backend/medikristal/pathology_overlay.py`, `docs/KLINIK.md`.
 
-[Home](Home) · [Cumulative Overlay](Cumulative-Overlay)
+[Home](Home) · [Cumulative overlay](Cumulative-Overlay) · [Release and qualification](Release-and-Qualification)
 
-## Référence propriétaire — snapshot du 7 décembre 2026
+## Historical owner design reference — snapshot of 7 December 2026
 
 Engineering design; not clinical advice or a validated diagnostic instrument.
 
