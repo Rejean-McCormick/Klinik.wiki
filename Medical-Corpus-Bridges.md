@@ -42,7 +42,7 @@ The corpus bridge tooling does not download sources, grant rights or replace the
 
 Historical 2.9 engineering observation: 11 indexed files, four raw files verified in the preparation environment, five fixture native builds verified using pinned tools; full native campaign incomplete at that observation.
 
-**Owner-reported Windows observation, 17 December 2026:** the later status reports `native_builds_complete`, all five bridges `native_build_verified`, and all 11 raw artifacts verified. This is the owner's recorded campaign, not a new independent check by this wiki. No admission or publication. The previous consolidated LevelUpDiag run reconciled five bridges and the 56-source inventory, with its own independent FAIL/WARN/PASS verdict. The current 2.9.1rc1 campaign must recheck exact receipts.
+**Owner-reported Windows observation, 17 December 2026:** the later status reports `native_builds_complete`, all five bridges `native_build_verified`, and all 11 raw artifacts verified. This is the owner's recorded campaign, not a new independent check by this wiki. No admission or publication. The previous consolidated LevelUpDiag run reconciled five bridges and the 56-source inventory, with its own independent FAIL/WARN/PASS verdict. The current 2.9.1rc1 campaign must recheck exact receipts against the current namespace; older receipt bytes are not evidence of newly generated artifacts.
 
 ## Using existing data
 

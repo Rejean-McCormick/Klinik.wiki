@@ -41,7 +41,7 @@ A 1% display threshold is not 99% test sensitivity, a 99% coverage guarantee, or
 
 The future clinical design must use contextual evidence, validated exclusion rules, calibration, comorbidity models and coverage-gap assessment. Real calibrated preliminary diagnosis, clinical abstention and the next-best investigation remain qualification targets. The separate synthetic episode workflow can compare fictional investigations, but no real medical protocol or exam selection is thereby authorized.
 
-Source: `backend/medikristal/pathology_overlay.py`, `docs/KLINIK.md`.
+Source: `backend/klinik/pathology_overlay.py`, `docs/KLINIK.md`.
 
 [Home](Home) · [Cumulative overlay](Cumulative-Overlay) · [Release and qualification](Release-and-Qualification)
 

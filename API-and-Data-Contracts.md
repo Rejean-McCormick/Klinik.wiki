@@ -6,7 +6,7 @@
 
 | Lane | Authority and limit |
 | --- | --- |
-| Legacy business v1 | Checked-in `contracts/openapi.json` (80 operations, 107 schema definitions in the documented original scope). Authenticated engineering case, knowledge and operational contracts. Same legacy namespace, no automatic data migration. |
+| Legacy business v1 | Checked-in `contracts/openapi.json` (80 operations, 107 schema definitions in the documented original scope). Authenticated engineering case, knowledge and operational contracts. Current Klinik namespace; no automatic data migration. |
 | Episode v2 | Separate source-defined workflow with explicit observations, grants, orders, receipts, distinct results, decisions and verified outcomes. Local fictional usage only. |
 | Fictional pathology demo | Explicit isolated development/test mode. Synthetic reference and no patient persistence. |
 | Private Pathos workshop | Opt-in, review permission, immutable candidate releases, documentary evidence only. |
@@ -14,18 +14,9 @@
 
 The current consolidation does not authorize clinical or partner use. A shared version label is not sufficient proof of compatibility or authorization. Retain producer identity, exact descriptor digest and validation evidence at handoff.
 
-## Historical episode 2.0 contract divergence — V11, 2026-12-08 (pre-consolidation)
+## Current episode contract
 
-Both historical repositories declared `$id: urn:medikristal:schema:episode-de-soins:2.0` and `format: medikristal.episode-de-soins/2.0`, but `contracts/episode-de-soins-v2.schema.json` is not identical. Klinik adds optional `reported_symptoms` (maximum 180 items, closed item schema with 11 required fields, intensity integer 1–4 or null), plus typed `timeline[].events[]` with 13 allowed event kinds. MediKristal has a closed top-level object without `reported_symptoms` and does not constrain the `events` property of timeline items. The common DTO schema at `urn:medikristal:contracts:domain:0.2.0` differs only in root title; the two v1 episode schema JSON objects are equal despite different raw bytes.
-
-| Synthetic structural case | MediKristal v2 | Klinik v2 |
-|---|---|---|
-| Minimal common fixture | Accepted | Accepted |
-| Add empty `reported_symptoms` | Refused | Accepted |
-| Add unknown timeline event kind | Accepted | Refused |
-| Add `intake_created` event kind | Accepted | Accepted |
-
-These eight checks were executed with Draft 2020-12 validation and format checking against each actual schema. They are intentionally artificial shape tests: the digest is a placeholder, no application API, identity, patient data, clinical logic or valid casefile digest was tested. The differences are bidirectional; do not treat the shared ID/version as a sufficient compatibility signal. Keep producer identity and exact schema hash in validation and handoff decisions. A new owner-approved version or explicit adapter may be necessary; this wiki update neither changes schemas nor grants clinical authority.
+The current working snapshot declares `urn:klinik:schema:episode-de-soins:2.0` and `klinik.episode-de-soins/2.0`. Klinik owns the reported-symptoms and typed timeline contract in `contracts/episode-de-soins-v2.schema.json`. Do not infer compatibility from version labels: compare producer identity, descriptor bytes and validation evidence. The current synthetic contract is not a patient-data migration or clinical authorization.
 
 ## Snapshot contract reference
 
@@ -137,22 +128,22 @@ The source declares these representative routes below `/api/v2/studio` (use the 
 - GET `/release-lifecycle`, POST `/release-lifecycle/build`, POST `/release-lifecycle/{selector}/actions`.
 - GET `/corpus-bridges`, `/corpus-bridges/attributions?code=CODE`.
 
-Read-only documentary inspection is not admission or identity approval. Mutations use the established contribution and v1 business release services, authorization and idempotency. The local release lifecycle applies to the synthetic corpus, not native Kristal publication or activation. See the [actual Studio router](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/backend/medikristal/studio.py).
+Read-only documentary inspection is not admission or identity approval. Mutations use the established contribution and v1 business release services, authorization and idempotency. The local release lifecycle applies to the synthetic corpus, not native Kristal publication or activation. See the `backend/klinik/studio.py` (local snapshot).
 
 ## Configuration
 
 | Environment variable | Purpose |
 | --- | --- |
-| `MEDIKRISTAL_ENV` | Environment selection |
-| `MEDIKRISTAL_LOCAL_EPISODE_DEMO` | Enables local fictional workspace only in development/test |
-| `MEDIKRISTAL_DATABASE_URL` | Database connection |
-| `MEDIKRISTAL_AUTH_SECRET` | Authentication secret; at least 32 characters outside development/test |
-| `MEDIKRISTAL_PUBLIC_INDEX` | Optional local read-only public-reference index |
-| `MEDIKRISTAL_REFERENCE_PROJECTION` | Matching derived source projection (read-only) |
-| `MEDIKRISTAL_CORPUS_BRIDGE_ROOT` | Existing bridge observations and receipts |
-| `MEDIKRISTAL_KRISTAL_WORKSPACE` / `MEDIKRISTAL_KRISTAL_RECEIPT_SHA256` | Explicitly paired synthetic native workspace and pinned receipt |
+| `KLINIK_ENV` | Environment selection |
+| `KLINIK_LOCAL_EPISODE_DEMO` | Enables local fictional workspace only in development/test |
+| `KLINIK_DATABASE_URL` | Database connection |
+| `KLINIK_AUTH_SECRET` | Authentication secret; at least 32 characters outside development/test |
+| `KLINIK_PUBLIC_INDEX` | Optional local read-only public-reference index |
+| `KLINIK_REFERENCE_PROJECTION` | Matching derived source projection (read-only) |
+| `KLINIK_CORPUS_BRIDGE_ROOT` | Existing bridge observations and receipts |
+| `KLINIK_KRISTAL_WORKSPACE` / `KLINIK_KRISTAL_RECEIPT_SHA256` | Explicitly paired synthetic native workspace and pinned receipt |
 | `KLINIK_PATHOS_WORKSHOP`, `PATHOS_MEDICAL_ROOT`, `PATHOS_STAGING_ROOT` | Opt-in workshop gate and both immutable candidate release roots |
 
-Source: `backend/medikristal/app.py`, `config.py`, `contracts/openapi.json`, `IMPLEMENTATION.md`.
+Source: `backend/klinik/app.py`, `config.py`, `contracts/openapi.json`, `IMPLEMENTATION.md`.
 
 [Home](Home) · [Architecture](Architecture) · [Release and qualification](Release-and-Qualification)

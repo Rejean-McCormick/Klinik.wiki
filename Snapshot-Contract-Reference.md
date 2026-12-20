@@ -1,6 +1,6 @@
 # Contract shapes in the snapshot
 
-**Historical contract extract: 7 December 2026.** This page preserves the original hashes and shape inventory at that snapshot. The consolidated 2.9.1rc1 candidate retains legacy business API 0.2.0, without asserting that an old descriptor validates all current source paths. Studio and private Pathos remain separate engineering API surfaces: see [API and data contracts](API-and-Data-Contracts) and [Studio and semantic reference data](Studio-and-Reference-Data). Documented local contract, not clinical authorization.
+**Contract extract from the supplied current Klinik source snapshot (20 December 2026).** Hashes identify the supplied descriptors, not a qualified release. The consolidated 2.9.1rc1 candidate retains legacy business API 0.2.0, without asserting that an old descriptor validates all current source paths. Studio and private Pathos remain separate engineering API surfaces: see [API and data contracts](API-and-Data-Contracts) and [Studio and semantic reference data](Studio-and-Reference-Data). Documented local contract, not clinical authorization.
 
 Static extract of checked-in descriptors, not a validator. Nested constraints, references, composed schemas and native behavior must be checked in the original files.
 
@@ -97,9 +97,9 @@ OpenAPI `3.1.0` — Klinik API — cible documentaire; version `0.2.0`. Routes b
 
 ## `contracts/episode-de-soins-v2.schema.json`
 
-SHA-256: `a5b0293ad4a84adeb42e4b9272e3d9c92ba25bb36fb0095d028eab0944110b24`
+SHA-256: `a0ce2986bed212bcdebb29362d520d203cb44f7a869e916b9540a8991d372cfc`
 
-- `$id`: `"urn:medikristal:schema:episode-de-soins:2.0"`
+- `$id`: `"urn:klinik:schema:episode-de-soins:2.0"`
 - `title`: `"Projection privée d’un recueil et de son parcours unifié"`
 - `$schema`: `"https://json-schema.org/draft/2020-12/schema"`
 - `type`: `"object"`
@@ -107,7 +107,7 @@ SHA-256: `a5b0293ad4a84adeb42e4b9272e3d9c92ba25bb36fb0095d028eab0944110b24`
 
 | Field | Required at top level | Declared shape / constraints |
 |---|---|---|
-| `format` | yes | const="medikristal.episode-de-soins/2.0" |
+| `format` | yes | const="klinik.episode-de-soins/2.0" |
 | `visibility` | yes | const="restricted" |
 | `recipe` | yes | const="dossier-medical" |
 | `primary_arketype` | yes | const="ARK-19" |

@@ -73,3 +73,5 @@ The measurement excludes compilation, network, database and browser rendering. I
 Sources: [qualification correction](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/QUALIFICATION_2_9_1.md) · [historical optimization scope](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/KLINIK_OPTIMISATION.md) · [previous software validation](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/APP_VALIDATION.md)
 
 [Home](Home) · [Release and qualification](Release-and-Qualification) · [Safety and governance](Safety-and-Governance)
+
+For current namespace qualification, provide independent current-namespace artifacts and exact digests. In the supplied source snapshot, `tools/qualify_consolidation.py` reads `a.native_receipt_sha256` but does not register the corresponding argument; qualification is blocked until the owner corrects that CLI declaration. The documentation update is not a successful qualification.

@@ -1,8 +1,6 @@
 # Consolidation and ownership
 
-**Decision:** Klinik is the successor and sole active clinical-application codebase. The consolidated 2.9.0rc1 candidate retained Klinik's name, launcher, cumulative overlay, Pathos adapter and Konstellation while integrating engineering capabilities from earlier MediKristal 2.5–2.9 development lines. The current candidate is **2.9.1rc1**.
-
-This is a source consolidation. It is not a database migration, a clinical release, a new identity authority, a publication or a license decision. The technical namespace `medikristal`, environment variable names, URNs and legacy API 0.2.0 remain compatible identifiers. Historical repositories and source artifacts remain evidence, not a second product to maintain or material to delete.
+**Decision:** Klinik is the sole active clinical-application codebase (2.9.1rc1). Pathos supplies independently governed, read-only candidate medical knowledge. Current technical identifiers are `klinik` and `KLINIK_*`; the business API remains 0.2.0. No clinical or deployment qualification is implied.
 
 ## Ownership
 
@@ -23,22 +21,12 @@ This is a source consolidation. It is not a database migration, a clinical relea
 - Transferred source projection, exact lookup, native synthetic read, bilingual fixture, handoff review and corpus bridge tooling. Use already-built read-only inputs rather than automatically rebuilding medical references.
 - Transferred reconciliation and claim-expiry controls; authorization, idempotency and receipts remain decisive. A task completion or ambiguous external response is not a result or confirmed booking.
 - Adopted Studio presentation from Facet, preserving Klinik's existing interfaces and Konstellation. Browser qualification remains separate.
-- Kept historical source identifiers and migration history. No real patient store was migrated.
+- Use the active Klinik namespace and separately verified reference paths. No clinical store or immutable native receipt is rewritten by a documentation change.
 
-## Retiring the legacy application safely
+## Verification
 
-Do not remove the legacy application, data roots, archives or Git history merely because Klinik is now the active codebase. The owner must:
+Revalidate the exact source, dependency lock, local authorization, isolated synthetic application tests, and independently generated native receipts before deployment. Source data and private stores are outside the wiki. Do not alter pinned artifacts to match a label.
 
-1. Verify native bridge receipts and all historical source generations and original archives.
-2. Complete independent qualification of the isolated current candidate.
-3. Reconcile local Klinik edits and existing Git history with the qualified source.
-4. Move references only through an approved, non-destructive data-location migration. Verify unchanged bytes; update locators separately and preserve pinned receipts. Update dependent tools such as Pathos, Hospital Ops and LevelUpDiag.
-5. Prove an independent Klinik environment starts and operates without legacy executable or data locations.
-6. Preserve verified backups of original repository and wiki histories, uncommitted content, data, local configuration and evidence.
-7. Obtain the owner's decision before archive/retirement. Permanent deletion requires separate authorization.
-
-See [Release and qualification](Release-and-Qualification) for the current test and coverage gates. This documentation update changes no repository, reference store, database or local deployment.
-
-Sources: [consolidation decision](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/CONSOLIDATION.md) · [qualification corrections](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/QUALIFICATION_2_9_1.md)
+Source: local Klinik snapshot, 20 December 2026, `docs/CONSOLIDATION.md`.
 
 [Home](Home) · [Architecture](Architecture) · [Roadmap](Roadmap)

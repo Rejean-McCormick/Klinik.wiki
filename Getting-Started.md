@@ -4,9 +4,9 @@
 
 ## 1. Isolate the candidate
 
-Preserve the installed Klinik application, legacy MediKristal data, Git histories, reference indexes, native workspace receipts and configuration. Place the candidate alongside the existing checkout. Never put the candidate on top of the only installation or use a real case database.
+Use the current Klinik checkout and keep private data, existing configuration, verified reference indexes and native receipts unchanged. Use an isolated synthetic test store.
 
-Prepare the declared Python 3.12+ environment from the exact lock in the candidate; the packaged metadata identifies `medikristal` 2.9.1rc1. Verify pinned dependencies and delivery integrity independently. The normal local engineering profile does not need a subscription, Internet access after dependencies and local artifacts are provisioned, or a remote AI provider. Installation from a package index itself may need network access unless the exact dependencies are already available.
+Prepare the declared Python 3.12+ environment from the exact lock in the candidate; the packaged metadata identifies `klinik` 2.9.1rc1. Verify pinned dependencies and delivery integrity independently. The normal local engineering profile does not need a subscription, Internet access after dependencies and local artifacts are provisioned, or a remote AI provider. Installation from a package index itself may need network access unless the exact dependencies are already available.
 
 From the candidate repository root, in a configured environment:
 
@@ -53,7 +53,7 @@ python scripts/demo/run_local.py --port 8010 --data NEW_SIMULATION_DIR --index I
 
 - `--index` and `--projection` enable the existing source index and matching derived projection.
 - `--corpus-bridge-root` points to existing bridge observations. Do not initiate a medical corpus rebuild for normal startup.
-- Native workspace and receipt digest are required together. The reader verifies the exact pinned synthetic content.
+- Native workspace and receipt digest are required together. The reader verifies the exact pinned synthetic content using the current namespace.
 - The private Pathos workshop is disabled by default. To enable the explicitly controlled review profile, supply **both** `--pathos-medical MEDICAL_02` and `--pathos-staging STAGING_01` as owner-controlled release directories. The launcher verifies the inputs, prints a temporary local one-hour review token and binds to loopback. Do not share credentials or put them in screenshots/logs. See [Pathos private evidence workshop](Pathos-Private-Evidence-Workshop).
 
 An unavailable optional input is not a negative reference result or evidence of clinical failure. Do not bypass hash or presence checks.

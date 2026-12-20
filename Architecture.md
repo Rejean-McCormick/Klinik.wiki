@@ -1,6 +1,6 @@
 # Architecture
 
-**Current source: Klinik 2.9.1rc1, December 2026.** Klinik is the single active application after source consolidation; the historical `medikristal` technical namespace is retained. The application is modular, not a distributed clinical diagnostic platform. See [Consolidation and ownership](Consolidation-and-Ownership) and [Release and qualification](Release-and-Qualification).
+**Current source: Klinik 2.9.1rc1, December 2026.** Klinik is the single active application after source consolidation; the current technical namespace is `klinik`. The application is modular, not a distributed clinical diagnostic platform. See [Consolidation and ownership](Consolidation-and-Ownership) and [Release and qualification](Release-and-Qualification).
 
 ## Design purpose
 
@@ -46,12 +46,12 @@ Only accepted `exactMatch` mappings establish approved external identity alignme
 
 | Location | Role |
 | --- | --- |
-| `backend/medikristal/pathology_overlay.py`, `pathology_reference.py` | Synthetic core compilation and projection. |
-| `backend/medikristal/pathos_adapter.py`, `pathos_workshop.py`, `pathos_workshop_host.py` | Pinned Pathos read port, bounded exploration and gated host. |
-| `backend/medikristal/pathos_catalog.py`, `pathos_families.py` | Documentary lookup and classification navigation. |
-| `backend/medikristal/episodes.py`, `episode_rules.py`, `episode_constellation.py` | Separate episode workflow and visual reachable-outcome projection. |
-| `backend/medikristal/studio.py`, `reference_projection.py`, `reference_review.py` | Studio router, direct reference projection, technical review and handoff. |
-| `backend/medikristal/kristal_reader.py`, `corpus_bridges.py`, `native_candidate.py` | Pinned native read, bridge receipts and candidate artifact support. |
+| `backend/klinik/pathology_overlay.py`, `pathology_reference.py` | Synthetic core compilation and projection. |
+| `backend/klinik/pathos_adapter.py`, `pathos_workshop.py`, `pathos_workshop_host.py` | Pinned Pathos read port, bounded exploration and gated host. |
+| `backend/klinik/pathos_catalog.py`, `pathos_families.py` | Documentary lookup and classification navigation. |
+| `backend/klinik/episodes.py`, `episode_rules.py`, `episode_constellation.py` | Separate episode workflow and visual reachable-outcome projection. |
+| `backend/klinik/studio.py`, `reference_projection.py`, `reference_review.py` | Studio router, direct reference projection, technical review and handoff. |
+| `backend/klinik/kristal_reader.py`, `corpus_bridges.py`, `native_candidate.py` | Pinned native read, bridge receipts and candidate artifact support. |
 | `frontend/pathology-demo.*`, `frontend/studio.*`, `frontend/konstellation-layout.mjs` | Local views and orbital renderer. |
 | `scripts/demo/run_local.py` | Isolated loopback host; explicit optional read-only inputs. |
 | `contracts/`, `tests/`, `tools/` | Stable business contracts, synthetic tests and qualification tooling. |

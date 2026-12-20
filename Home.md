@@ -1,6 +1,6 @@
 # Klinik
 
-> **Current engineering candidate: 2.9.1rc1** (repository revision of 18 December 2026; wiki reviewed 19 December 2026). Klinik is the single active clinical-application codebase, following the consolidation of the earlier MediKristal development lines. **This is a qualification candidate, not a released or clinically authorized product.**
+> **Current engineering candidate: 2.9.1rc1** (local source snapshot, 20 December 2026). Klinik is the single active clinical-application codebase; Pathos owns medical reference knowledge. **This is a qualification candidate, not a released or clinically authorized product.**
 
 Klinik is a modular semantic and operational system for progressively reducing uncertainty, exploring documented knowledge, supporting explainable reasoning and coordinating the work that follows an observation. It is designed to keep reference facts, private observations, formal reasoning, resource planning and human decisions separate.
 
@@ -38,6 +38,6 @@ See [Release and qualification](Release-and-Qualification) for the precise evide
 
 ## Source authority
 
-The application package is `medikristal` at version `2.9.1rc1`; the legacy business API contract remains `0.2.0`. Existing URNs, legacy identifiers and schema version names are retained for compatibility. They do not denote a second active application or prove data compatibility across historical source snapshots.
+The application package is `klinik` at version `2.9.1rc1`; business API contract version `0.2.0` is unchanged. Technical identifiers use Klinik; independently verify external artifacts and data compatibility.
 
-This wiki is a documentation update against the [pinned application revision](https://github.com/Rejean-McCormick/Klinik/commit/9af4b7cb22976651043b9ddfc995663341147e2a). It distinguishes source-observed code, historical tests and target design. No application tests were rerun and no software, references or clinical data were modified by this review.
+This wiki reflects the supplied local application snapshot, not a verified remote commit. It distinguishes source-observed code, historical tests and target design. No application tests were rerun and no software, references or clinical data were modified by this review.

@@ -1,6 +1,6 @@
 # Studio and semantic reference data
 
-The consolidated Klinik source retains Studio engineering capabilities introduced during MediKristal 2.5–2.9. They are available in the **2.9.1rc1 candidate**, not a newly qualified clinical release. The autonomous launcher opens `/studio` on loopback; see [Getting started](Getting-Started).
+Klinik includes the Studio engineering workspace. They are available in the **2.9.1rc1 candidate**, not a newly qualified clinical release. The autonomous launcher opens `/studio` on loopback; see [Getting started](Getting-Started).
 
 ## Keep four kinds of state separate
 
@@ -42,6 +42,6 @@ The current source declares an API surface, not proof that all endpoints have be
 
 The consolidated source brings Facet styling into Studio while retaining Klinik's existing interfaces and Konstellation. Its inherited 2.9 presentation lot used kOA Facet 0.8.0 with generated tokens 0.9.4, local assets and light/dark preferences. Textual state, not color alone, communicates bridge status. The old static presentation checks and earlier runtime tests are historical; full visual and interactive qualification is still required.
 
-Sources: [Studio implementation](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/backend/medikristal/studio.py) · [historical 2.8 delivery](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/README_2.8.md) · [historical 2.9 bridge delivery](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/README_2.9.md) · [Facet presentation](https://github.com/Rejean-McCormick/Klinik/blob/9af4b7cb22976651043b9ddfc995663341147e2a/docs/FACET_UI_2_9.md)
+Sources: local Klinik source, `backend/klinik/studio.py`, `docs/CONSOLIDATION.md`.
 
 [Home](Home) · [Medical corpus bridges](Medical-Corpus-Bridges) · [API and data contracts](API-and-Data-Contracts)
