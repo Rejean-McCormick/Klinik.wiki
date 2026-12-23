@@ -1,5 +1,9 @@
 # Release and qualification
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** It does not import the application, access a database or network, generate output or perform medical validation. Source integrity is not clinical correctness. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 **Current local source snapshot: Klinik 2.9.1rc1, 20 December 2026.** Engineering qualification is pending for this corrected checkout. No prior test count is a current pass or clinical authorization.
 
 ## What 2.9.1rc1 changes

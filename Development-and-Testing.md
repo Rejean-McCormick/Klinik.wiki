@@ -1,5 +1,9 @@
 # Development and testing
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** The source package checker verifies shipped hashes, pinned lock/SBOM and equality of frontend/ and backend/klinik/_assets/frontend/ inventories. Links/junctions and missing mirrors are reported. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 **Current candidate:** 2.9.1rc1. Engineering tests only; no clinical qualification. The exact code revision, input hashes, dependency environment, execution date, scope and verdict belong together. See [Release and qualification](Release-and-Qualification).
 
 ## Follow the repository's owning documents

@@ -1,5 +1,9 @@
 # Safety and governance
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** Klinik is the active clinical-application codebase; Pathos holds medical reference knowledge. The application’s delivery plan distinguishes persisted engineering increments from synthetic fixtures and real clinical data. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 Klinik 2.9.1rc1 is an engineering qualification candidate. **It is not clinically validated, authorized for patient care or a qualified medical device.** No application or software test result establishes clinical efficacy, public publication rights or regulatory approval.
 
 ## Data minimization, autonomy and control

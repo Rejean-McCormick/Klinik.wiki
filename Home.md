@@ -1,5 +1,11 @@
 # Klinik
 
+<!-- koa-wiki-source-review-20261223:begin -->
+> **Source review — 23 December 2026.** The December delivery checker compares standalone and embedded frontends and ships a read-only pinned-SBOM integrity check; qualification remains bounded.
+>
+> **Version/scope: ** 2.9.1rc1 (engineering candidate, not clinical authorization). See [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23) for sources, limitations and dated evidence.
+<!-- koa-wiki-source-review-20261223:end -->
+
 > **Current engineering candidate: 2.9.1rc1** (local source snapshot, 20 December 2026). Klinik is the single active clinical-application codebase; Pathos owns medical reference knowledge. **This is a qualification candidate, not a released or clinically authorized product.**
 
 Klinik is a modular semantic and operational system for progressively reducing uncertainty, exploring documented knowledge, supporting explainable reasoning and coordinating the work that follows an observation. It is designed to keep reference facts, private observations, formal reasoning, resource planning and human decisions separate.
